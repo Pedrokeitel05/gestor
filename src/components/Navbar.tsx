@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const Navbar = () => {
+  const navigate = useNavigate();
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-primary/10">
       <div className="container mx-auto px-4">
@@ -31,10 +34,10 @@ export const Navbar = () => {
 
           {/* CTA Buttons */}
           <div className="flex items-center gap-4">
-            <Button variant="ghost" className="hidden sm:inline-flex">
+            <Button variant="ghost" className="hidden sm:inline-flex" onClick={() => navigate('/auth')}>
               Entrar
             </Button>
-            <Button variant="hero">
+            <Button variant="hero" onClick={() => navigate('/auth')}>
               Começar agora
             </Button>
             
