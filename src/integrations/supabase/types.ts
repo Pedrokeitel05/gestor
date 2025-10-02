@@ -14,7 +14,101 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      clients: {
+        Row: {
+          app_key: string | null
+          app_mac: string | null
+          app_name: string | null
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          plan_due_date: string | null
+          plan_type: string | null
+          plan_value: number | null
+          points: number
+          server_id: string | null
+          status: string
+          updated_at: string
+          user_id: string
+          whatsapp: string | null
+        }
+        Insert: {
+          app_key?: string | null
+          app_mac?: string | null
+          app_name?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          plan_due_date?: string | null
+          plan_type?: string | null
+          plan_value?: number | null
+          points?: number
+          server_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+          whatsapp?: string | null
+        }
+        Update: {
+          app_key?: string | null
+          app_mac?: string | null
+          app_name?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          plan_due_date?: string | null
+          plan_type?: string | null
+          plan_value?: number | null
+          points?: number
+          server_id?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+          whatsapp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "clients_server_id_fkey"
+            columns: ["server_id"]
+            isOneToOne: false
+            referencedRelation: "servers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      servers: {
+        Row: {
+          color: string
+          created_at: string
+          credit_value: number
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          credit_value?: number
+          id?: string
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          credit_value?: number
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
