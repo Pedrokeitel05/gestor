@@ -51,15 +51,18 @@ const Dashboard = () => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Card>
+          <Card 
+            className="cursor-pointer hover:shadow-lg transition-shadow"
+            onClick={() => navigate('/clients')}
+          >
             <CardHeader>
               <CardTitle>Gestão de Clientes</CardTitle>
               <CardDescription>Gerencie seus clientes</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Em breve: Cadastro e gestão completa de clientes
-              </p>
+              <Button variant="secondary" className="w-full">
+                Acessar
+              </Button>
             </CardContent>
           </Card>
 
