@@ -79,6 +79,75 @@ export type Database = {
           },
         ]
       }
+      notification_logs: {
+        Row: {
+          client_id: string
+          created_at: string
+          error_message: string | null
+          id: string
+          notification_type: string
+          sent_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          notification_type: string
+          sent_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          notification_type?: string
+          sent_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notification_settings: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          is_active: boolean
+          notify_1_day_before: boolean
+          notify_3_days_before: boolean
+          notify_on_due_date: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          notify_1_day_before?: boolean
+          notify_3_days_before?: boolean
+          notify_on_due_date?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          notify_1_day_before?: boolean
+          notify_3_days_before?: boolean
+          notify_on_due_date?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       servers: {
         Row: {
           color: string
