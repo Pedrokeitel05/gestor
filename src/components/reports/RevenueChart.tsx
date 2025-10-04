@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Legend } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { supabase } from '@/integrations/supabase/client';
 
 interface RevenueChartProps {
@@ -101,7 +100,7 @@ export const RevenueChart = ({ userId, serverId }: RevenueChartProps) => {
               <YAxis 
                 stroke="hsl(var(--muted-foreground))"
               />
-              <ChartTooltip content={<ChartTooltipContent />} />
+              <Tooltip />
               <Legend />
               <Bar 
                 dataKey="grossRevenue" 
