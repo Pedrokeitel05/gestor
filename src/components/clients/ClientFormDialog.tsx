@@ -134,7 +134,17 @@ export const ClientFormDialog = ({
       if (!user) throw new Error('Usuário não autenticado');
 
       const clientData = {
-        ...values,
+        name: values.name,
+        whatsapp: values.whatsapp,
+        server_id: values.server_id,
+        points: values.points,
+        status: values.status,
+        plan_type: values.plan_type,
+        plan_value: values.plan_value,
+        app_name: values.app_name,
+        app_mac: values.app_mac,
+        app_key: values.app_key,
+        notes: values.notes,
         user_id: user.id,
         plan_due_date: dueDate ? format(dueDate, 'yyyy-MM-dd') : null,
       };

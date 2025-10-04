@@ -60,7 +60,12 @@ export const ServerFormDialog = ({
 
       const { error } = await supabase
         .from('servers')
-        .insert([{ ...values, user_id: user.id }]);
+        .insert([{ 
+          name: values.name,
+          credit_value: values.credit_value,
+          color: values.color,
+          user_id: user.id 
+        }]);
 
       if (error) throw error;
 

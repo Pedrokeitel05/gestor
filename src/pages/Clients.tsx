@@ -66,7 +66,7 @@ const Clients = () => {
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      setClients(data || []);
+      setClients((data || []) as Client[]);
     } catch (error: any) {
       toast({
         title: 'Erro ao carregar clientes',
