@@ -66,15 +66,18 @@ const Dashboard = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card 
+            className="cursor-pointer hover:shadow-lg transition-shadow"
+            onClick={() => navigate('/reports')}
+          >
             <CardHeader>
               <CardTitle>Relatórios</CardTitle>
               <CardDescription>Visualize indicadores</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Em breve: Relatórios de clientes ativos, inadimplência e receita
-              </p>
+              <Button variant="secondary" className="w-full">
+                Acessar
+              </Button>
             </CardContent>
           </Card>
 
