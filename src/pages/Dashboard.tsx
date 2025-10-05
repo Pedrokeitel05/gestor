@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { NotificationPanel } from '@/components/notifications/NotificationPanel';
+import { NotificationSettings } from '@/components/notifications/NotificationSettings';
 
 const Dashboard = () => {
   const { user, loading, signOut } = useAuth();
@@ -50,6 +52,10 @@ const Dashboard = () => {
           </p>
         </div>
 
+        <div className="mb-6">
+          <NotificationPanel />
+        </div>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <Card 
             className="cursor-pointer hover:shadow-lg transition-shadow"
@@ -81,17 +87,7 @@ const Dashboard = () => {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Notificações</CardTitle>
-              <CardDescription>Envie avisos</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Em breve: Integração com WhatsApp para notificações
-              </p>
-            </CardContent>
-          </Card>
+          <NotificationSettings />
         </div>
       </main>
     </div>
