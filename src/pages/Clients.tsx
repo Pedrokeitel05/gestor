@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Plus, ArrowLeft } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { ClientList } from '@/components/clients/ClientList';
 import { ClientFormDialog } from '@/components/clients/ClientFormDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
+import { DashboardLayout } from '@/components/DashboardLayout';
 
 export type Client = {
   id: string;
@@ -35,18 +35,11 @@ export type Client = {
 };
 
 const Clients = () => {
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const [clients, setClients] = useState<Client[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingClient, setEditingClient] = useState<Client | null>(null);
-
-  useEffect(() => {
-    if (!user && !loading) {
-      navigate('/auth');
-    }
-  }, [user, loading, navigate]);
 
   useEffect(() => {
     if (user) {
@@ -117,37 +110,9 @@ const Clients = () => {
     handleDialogClose();
   };
 
-  if (loading || !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary">Carregando...</div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="border-b border-border bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => navigate('/dashboard')}
-            >
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-primary-foreground font-bold">G+</span>
-              </div>
-              <span className="text-xl font-bold">Gestor +</span>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      <main className="container mx-auto px-4 py-8">
+    <DashboardLayout>
+      <div className="container mx-auto px-4 py-8">
         <Card className="p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -169,15 +134,15 @@ const Clients = () => {
             onDelete={handleDelete}
           />
         </Card>
-      </main>
 
-      <ClientFormDialog
-        open={isDialogOpen}
-        onOpenChange={handleDialogClose}
-        client={editingClient}
-        onSuccess={handleSuccess}
-      />
-    </div>
+        <ClientFormDialog
+          open={isDialogOpen}
+          onOpenChange={handleDialogClose}
+          client={editingClient}
+          onSuccess={handleSuccess}
+        />
+      </div>
+    </DashboardLayout>
   );
 };
 

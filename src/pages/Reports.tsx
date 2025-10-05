@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
-import { Users, TrendingUp, DollarSign, Server } from 'lucide-react';
+import { Users, TrendingUp, DollarSign } from 'lucide-react';
 import { RevenueChart } from '@/components/reports/RevenueChart';
 import { ClientsChart } from '@/components/reports/ClientsChart';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { DashboardLayout } from '@/components/DashboardLayout';
 
 interface ReportStats {
   activeClients: number;
@@ -19,18 +18,11 @@ interface ReportStats {
 }
 
 const Reports = () => {
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const [stats, setStats] = useState<ReportStats | null>(null);
   const [servers, setServers] = useState<any[]>([]);
   const [selectedServer, setSelectedServer] = useState<string>('all');
   const [loadingStats, setLoadingStats] = useState(true);
-
-  useEffect(() => {
-    if (!user && !loading) {
-      navigate('/auth');
-    }
-  }, [user, loading, navigate]);
 
   useEffect(() => {
     if (user) {
@@ -123,64 +115,42 @@ const Reports = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-primary">Carregando...</div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
-
   return (
-    <div className="min-h-screen bg-background">
-      <nav className="border-b border-primary/10 bg-card">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" onClick={() => navigate('/dashboard')}>
-              ← Voltar
-            </Button>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-primary-foreground font-bold">G+</span>
-              </div>
-              <span className="text-xl font-bold">Relatórios</span>
-            </div>
+    <DashboardLayout>
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold mb-2">Relatórios</h1>
+            <p className="text-muted-foreground">
+              Visualize indicadores e estatísticas do seu negócio
+            </p>
           </div>
-          <div className="flex items-center gap-4">
-            <Select value={selectedServer} onValueChange={setSelectedServer}>
-              <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Filtrar por servidor" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos os Servidores</SelectItem>
-                {servers.map((server) => (
-                  <SelectItem key={server.id} value={server.id}>
-                    <div className="flex items-center gap-2">
-                      <div 
-                        className="w-3 h-3 rounded-full" 
-                        style={{ backgroundColor: server.color }}
-                      />
-                      {server.name}
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          <Select value={selectedServer} onValueChange={setSelectedServer}>
+            <SelectTrigger className="w-[200px]">
+              <SelectValue placeholder="Filtrar por servidor" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos os Servidores</SelectItem>
+              {servers.map((server) => (
+                <SelectItem key={server.id} value={server.id}>
+                  <div className="flex items-center gap-2">
+                    <div 
+                      className="w-3 h-3 rounded-full" 
+                      style={{ backgroundColor: server.color }}
+                    />
+                    {server.name}
+                  </div>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
-      </nav>
-
-      <main className="container mx-auto px-4 py-8">
         {loadingStats ? (
           <div className="flex items-center justify-center py-20">
             <div className="animate-pulse text-primary">Carregando estatísticas...</div>
           </div>
         ) : (
-          <>
+          <div>
             {/* Indicadores em Destaque */}
             <div className="grid gap-6 md:grid-cols-3 mb-8">
               <Card className="border-primary/20 bg-gradient-to-br from-card to-card/50 shadow-[var(--shadow-elegant)]">
@@ -264,10 +234,10 @@ const Reports = () => {
                 </div>
               </CardContent>
             </Card>
-          </>
+          </div>
         )}
-      </main>
-    </div>
+      </div>
+    </DashboardLayout>
   );
 };
 
