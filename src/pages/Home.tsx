@@ -11,6 +11,8 @@ interface Stats {
   netRevenue: number;
   totalClients: number;
   growthPercentage: number;
+  creditExpense?: number;
+  grossRevenue?: number;
 }
 
 interface UpcomingClient {
@@ -27,6 +29,8 @@ const Home = () => {
     netRevenue: 0,
     totalClients: 0,
     growthPercentage: 0,
+    creditExpense: 0,
+    grossRevenue: 0,
   });
   const [upcomingClients, setUpcomingClients] = useState<UpcomingClient[]>([]);
 
@@ -40,15 +44,26 @@ const Home = () => {
   const fetchStats = async () => {
     const { data: clients } = await supabase
       .from('clients')
-      .select('plan_value, created_at, status')
+      .select('plan_value, created_at, status, points, server_id, servers(credit_value)')
       .eq('user_id', user?.id);
 
     if (!clients) return;
 
-    // Calcular faturamento líquido (soma dos planos ativos)
-    const netRevenue = clients
+    // Calcular faturamento bruto (soma dos planos ativos)
+    const grossRevenue = clients
       .filter(c => c.status === 'active')
       .reduce((sum, c) => sum + (Number(c.plan_value) || 0), 0);
+
+    // Calcular despesa com créditos
+    const creditExpense = clients
+      .filter(c => c.status === 'active')
+      .reduce((sum: number, c: any) => {
+        const serverCreditValue = c.servers?.credit_value || 0;
+        return sum + (serverCreditValue * (c.points || 0));
+      }, 0);
+
+    // Faturamento líquido = bruto - despesa com créditos
+    const netRevenue = grossRevenue - creditExpense;
 
     // Total de clientes
     const totalClients = clients.length;
@@ -65,7 +80,7 @@ const Home = () => {
       ? ((totalClients - clientsLastMonth) / clientsLastMonth) * 100
       : 0;
 
-    setStats({ netRevenue, totalClients, growthPercentage });
+    setStats({ netRevenue, totalClients, growthPercentage, creditExpense, grossRevenue });
   };
 
   const fetchUpcomingClients = async () => {
@@ -114,14 +129,36 @@ const Home = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3 mb-8">
+        <div className="grid gap-6 md:grid-cols-4 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Faturamento Líquido</CardTitle>
+              <CardTitle className="text-sm font-medium">Faturamento Bruto</CardTitle>
               <DollarSign className="w-4 h-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{formatCurrency(stats.netRevenue)}</div>
+              <div className="text-2xl font-bold">{formatCurrency(stats.grossRevenue || 0)}</div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium">Despesa com Créditos</CardTitle>
+              <DollarSign className="w-4 h-4 text-destructive" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-destructive">
+                {formatCurrency(stats.creditExpense || 0)}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium">Faturamento Líquido</CardTitle>
+              <DollarSign className="w-4 h-4 text-green-600" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold text-green-600">{formatCurrency(stats.netRevenue)}</div>
             </CardContent>
           </Card>
 
@@ -132,19 +169,10 @@ const Home = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{stats.totalClients}</div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium">Crescimento</CardTitle>
-              <TrendingUp className="w-4 h-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">
+              <p className="text-xs text-muted-foreground mt-1">
                 {stats.growthPercentage > 0 ? '+' : ''}
-                {stats.growthPercentage.toFixed(1)}%
-              </div>
+                {stats.growthPercentage.toFixed(1)}% este mês
+              </p>
             </CardContent>
           </Card>
         </div>
