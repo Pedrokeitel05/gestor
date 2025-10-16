@@ -44,7 +44,7 @@ const Home = () => {
   const fetchStats = async () => {
     const { data: clients } = await supabase
       .from('clients')
-      .select('plan_value, created_at, status, points, server_id, servers(credit_value)')
+      .select('plan_value, created_at, status, points, server_id, server:servers(credit_value)')
       .eq('user_id', user?.id);
 
     if (!clients) return;
@@ -58,7 +58,7 @@ const Home = () => {
     const creditExpense = clients
       .filter(c => c.status === 'active')
       .reduce((sum: number, c: any) => {
-        const serverCreditValue = c.servers?.credit_value || 0;
+        const serverCreditValue = c.server?.credit_value || 0;
         return sum + (serverCreditValue * (c.points || 0));
       }, 0);
 
