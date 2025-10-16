@@ -205,9 +205,8 @@ export const ClientFormDialog = ({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <Tabs defaultValue="basic" className="w-full">
-              <TabsList className="grid w-full grid-cols-4">
+              <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="basic">Básico</TabsTrigger>
-                <TabsTrigger value="plan">Plano</TabsTrigger>
                 <TabsTrigger value="app">App</TabsTrigger>
                 <TabsTrigger value="notes">Observações</TabsTrigger>
               </TabsList>
@@ -235,7 +234,7 @@ export const ClientFormDialog = ({
                       <FormLabel>WhatsApp</FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="51983339080" 
+                          placeholder="51999999999"
                           {...field}
                           maxLength={11}
                           onChange={(e) => {
@@ -364,41 +363,6 @@ export const ClientFormDialog = ({
                 />
               </TabsContent>
 
-              <TabsContent value="plan" className="space-y-4 mt-4">
-                {form.watch('plan_value') && (
-                  <div className="p-4 bg-muted rounded-lg">
-                    <p className="text-sm text-muted-foreground mb-2">Resumo do Plano:</p>
-                    <div className="space-y-1">
-                      <p className="text-sm">
-                        Valor unitário:{' '}
-                        {new Intl.NumberFormat('pt-BR', {
-                          style: 'currency',
-                          currency: 'BRL',
-                        }).format(Number(form.watch('plan_value')) / (form.watch('points') || 1))}
-                      </p>
-                      {form.watch('points') > 1 && (
-                        <>
-                          <p className="text-sm">Pontos: {form.watch('points')}</p>
-                          <p className="text-sm font-bold">
-                            Total do Plano:{' '}
-                            {new Intl.NumberFormat('pt-BR', {
-                              style: 'currency',
-                              currency: 'BRL',
-                            }).format(Number(form.watch('plan_value')))}
-                          </p>
-                          <p className="text-sm text-amber-600">
-                            Despesa com créditos:{' '}
-                            {new Intl.NumberFormat('pt-BR', {
-                              style: 'currency',
-                              currency: 'BRL',
-                            }).format(serverCreditValue * form.watch('points'))}
-                          </p>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </TabsContent>
 
               <TabsContent value="app" className="space-y-4 mt-4">
                 <FormField

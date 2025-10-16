@@ -52,6 +52,7 @@ export const PlanFormDialog = ({
       setIsLoading(true);
       if (selectedPlanId) {
         onSuccess(selectedPlanId, values.value);
+        onOpenChange(false);
       }
       form.reset();
     } finally {

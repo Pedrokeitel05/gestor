@@ -52,7 +52,7 @@ export const ServerSelect = ({ value, onValueChange }: ServerSelectProps) => {
 
   const handleSuccess = () => {
     fetchServers();
-    // Dialog will close itself
+    setIsDialogOpen(false);
   };
 
   return (

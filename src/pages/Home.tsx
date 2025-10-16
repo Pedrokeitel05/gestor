@@ -38,6 +38,22 @@ const Home = () => {
     if (user) {
       fetchStats();
       fetchUpcomingClients();
+      
+      // Subscribe to changes in clients table
+      const channel = supabase
+        .channel('clients-changes')
+        .on('postgres_changes', 
+          { event: '*', schema: 'public', table: 'clients' }, 
+          () => {
+            fetchStats();
+            fetchUpcomingClients();
+          }
+        )
+        .subscribe();
+
+      return () => {
+        supabase.removeChannel(channel);
+      };
     }
   }, [user]);
 
