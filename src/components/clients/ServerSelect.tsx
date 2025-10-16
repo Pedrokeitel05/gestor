@@ -7,8 +7,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
+import { Plus, Pencil } from 'lucide-react';
 import { ServerFormDialog } from './ServerFormDialog';
+import { ServerEditDialog } from './ServerEditDialog';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 
@@ -27,6 +28,8 @@ type ServerSelectProps = {
 export const ServerSelect = ({ value, onValueChange }: ServerSelectProps) => {
   const [servers, setServers] = useState<Server[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [selectedServer, setSelectedServer] = useState<Server | null>(null);
 
   useEffect(() => {
     fetchServers();
@@ -53,6 +56,12 @@ export const ServerSelect = ({ value, onValueChange }: ServerSelectProps) => {
   const handleSuccess = () => {
     fetchServers();
     setIsDialogOpen(false);
+    setIsEditDialogOpen(false);
+  };
+
+  const handleEdit = (server: Server) => {
+    setSelectedServer(server);
+    setIsEditDialogOpen(true);
   };
 
   return (
@@ -80,6 +89,19 @@ export const ServerSelect = ({ value, onValueChange }: ServerSelectProps) => {
             ))}
           </SelectContent>
         </Select>
+        {value && (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => {
+              const server = servers.find(s => s.id === value);
+              if (server) handleEdit(server);
+            }}
+          >
+            <Pencil className="h-4 w-4" />
+          </Button>
+        )}
         <Button
           type="button"
           variant="outline"
@@ -93,6 +115,13 @@ export const ServerSelect = ({ value, onValueChange }: ServerSelectProps) => {
       <ServerFormDialog
         open={isDialogOpen}
         onOpenChange={setIsDialogOpen}
+        onSuccess={handleSuccess}
+      />
+
+      <ServerEditDialog
+        open={isEditDialogOpen}
+        onOpenChange={setIsEditDialogOpen}
+        server={selectedServer}
         onSuccess={handleSuccess}
       />
     </>

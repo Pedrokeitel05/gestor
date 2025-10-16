@@ -135,11 +135,6 @@ export const ClientFormDialog = ({
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error('Usuário não autenticado');
 
-      // Calculate total plan value (plan_value * points)
-      const totalPlanValue = values.plan_value && values.points 
-        ? values.plan_value * values.points 
-        : values.plan_value;
-
       const clientData = {
         name: values.name,
         whatsapp: values.whatsapp,
@@ -147,7 +142,7 @@ export const ClientFormDialog = ({
         points: values.points,
         status: values.status,
         plan_type: values.plan_type,
-        plan_value: totalPlanValue,
+        plan_value: values.plan_value, // Salvar valor unitário
         app_name: values.app_name,
         app_mac: values.app_mac,
         app_key: values.app_key,

@@ -65,10 +65,10 @@ const Home = () => {
 
     if (!clients) return;
 
-    // Calcular faturamento bruto (soma dos planos ativos)
+    // Calcular faturamento bruto (soma dos planos ativos multiplicado pelos pontos)
     const grossRevenue = clients
       .filter(c => c.status === 'active')
-      .reduce((sum, c) => sum + (Number(c.plan_value) || 0), 0);
+      .reduce((sum, c) => sum + ((Number(c.plan_value) || 0) * (c.points || 1)), 0);
 
     // Calcular despesa com créditos
     const creditExpense = clients
