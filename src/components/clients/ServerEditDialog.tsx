@@ -94,7 +94,6 @@ export const ServerEditDialog = ({
       });
 
       onSuccess();
-      onOpenChange(false);
     } catch (error: any) {
       toast({
         title: 'Erro ao atualizar servidor',

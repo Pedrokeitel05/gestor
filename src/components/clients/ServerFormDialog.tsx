@@ -76,7 +76,6 @@ export const ServerFormDialog = ({
 
       form.reset();
       onSuccess();
-      onOpenChange(false);
     } catch (error: any) {
       toast({
         title: 'Erro ao criar servidor',
