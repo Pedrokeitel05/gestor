@@ -75,7 +75,7 @@ const Home = () => {
       .filter(c => c.status === 'active')
       .reduce((sum: number, c: any) => {
         const serverCreditValue = c.server?.credit_value || 0;
-        return sum + (serverCreditValue * (c.points || 0));
+        return sum + (serverCreditValue * (c.points || 1));
       }, 0);
 
     // Faturamento líquido = bruto - despesa com créditos
